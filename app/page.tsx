@@ -1,4 +1,6 @@
 'use client'
+
+import Markdown from "react-markdown"
 import { useState } from "react"
 
 export default function Home() {
@@ -8,7 +10,7 @@ export default function Home() {
 
    const askQuestion = async() => {
     console.log(question)
-    const response = await fetch('/api/ask',{
+    const response = await fetch('/api/askQuestion',{
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -30,9 +32,10 @@ export default function Home() {
       </div>
 
       <div style={{
+        paddingTop: '20px',
         height: '500px'
       }}>
-        <textarea name="" id=""></textarea>
+        <Markdown>{answer}</Markdown>
 
       </div>
 
@@ -54,6 +57,7 @@ export default function Home() {
         e.target.style.height =`${e.target.scrollHeight}px`
       }}
       ></textarea>
+      <button onClick={askQuestion}>Ask Question</button>
       </div>
     </div>
   )
